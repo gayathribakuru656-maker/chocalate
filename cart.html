@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart - Choco Bliss</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                🍫 Choco Bliss
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="cart.html">🛒 Cart</a></li>
+                <li><a href="sign.html">sign</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- Cart Header -->
+    <section class="cart-hero">
+
+        <h1>🛒 Your Shopping Cart</h1>
+
+        <p>
+            Review your favorite chocolates before checkout.
+        </p>
+
+    </section>
+
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+
+        <div class="cart-container">
+
+            <!-- Cart Items -->
+            <div class="cart-items">
+
+                <h2>Shopping Cart</h2>
+
+                <div id="cartItems">
+                    <!-- JavaScript will add products here -->
+                </div>
+
+            </div>
+
+
+            <!-- Order Summary -->
+            <div class="cart-summary">
+
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">₹0</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Delivery</span>
+                    <span id="delivery">₹0</span>
+                </div>
+
+                <hr>
+
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span id="total">₹0</span>
+                </div>
+
+                <button
+                    class="checkout-btn"
+                    onclick="checkout()">
+                    Proceed to Checkout
+                </button>
+
+                <a
+                    href="products.html"
+                    class="continue-shopping">
+                    ← Continue Shopping
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <h3>🍫 Choco Bliss</h3>
+
+        <p>
+            Made with ❤️ for chocolate lovers.
+        </p>
+
+        <p class="copyright">
+            © 2026 Choco Bliss. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- Cart JavaScript -->
+    <script>
+
+        let cart = JSON.parse(localStorage.getItem("chocoCart")) || [];
+
+
+        function displayCart() {
+
+            const cartItems = document.getElementById("cartItems");
+
+            cartItems.innerHTML = "";
+
+            if (cart.length === 0) {
+
+                cartItems.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+
+                        <h3>Your cart is empty</h3>
+
+                        <p>
+                            Looks like you haven't added any chocolates yet.
+                        </p>
+
+                        <a href="products.html">
+                            Explore Products
+                        </a>
+                    </div>
+                `;
+
+                document.getElementById("subtotal").textContent = "₹0";
+                document.getElementById("delivery").textContent = "₹0";
+                document.getElementById("total").textContent = "₹0";
+
+                return;
+            }
+
+
+            let subtotal = 0;
+
+
+            cart.forEach((product, index) => {
+
+                subtotal += product.price * product.quantity;
+
+
+                const item = document.createElement("div");
+
+                item.className = "cart-item";
+
+                item.innerHTML = `
+
+                    <div class="cart-product-image">
+                        🍫
+                    </div>
+
+                    <div class="cart-product-info">
+
+                        <h3>${product.name}</h3>
+
+                        <p>
+                            ₹${product.price} each
+                        </p>
+
+                        <div class="quantity-controls">
+
+                            <button onclick="decreaseQuantity(${index})">
+                                −
+                            </button>
+
+                            <span>
+                                ${product.quantity}
+                            </span>
+
+                            <button onclick="increaseQuantity(${index})">
+                                +
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="cart-product-price">
+                        ₹${product.price * product.quantity}
+                    </div>
+
+                    <button
+                        class="remove-btn"
+                        onclick="removeItem(${index})">
+                        ✕
+                    </button>
+                `;
+
+                cartItems.appendChild(item);
+
+            });
+
+
+            const delivery = subtotal >= 999 ? 0 : 50;
+
+            const total = subtotal + delivery;
+
+
+            document.getElementById("subtotal").textContent =
+                `₹${subtotal}`;
+
+            document.getElementById("delivery").textContent =
+                delivery === 0 ? "FREE" : `₹${delivery}`;
+
+            document.getElementById("total").textContent =
+                `₹${total}`;
+        }
+
+
+        function increaseQuantity(index) {
+
+            cart[index].quantity++;
+
+            saveCart();
+
+        }
+
+
+        function decreaseQuantity(index) {
+
+            if (cart[index].quantity > 1) {
+
+                cart[index].quantity--;
+
+            } else {
+
+                cart.splice(index, 1);
+
+            }
+
+            saveCart();
+
+        }
+
+
+        function removeItem(index) {
+
+            cart.splice(index, 1);
+
+            saveCart();
+
+        }
+
+
+        function saveCart() {
+
+            localStorage.setItem(
+                "chocoCart",
+                JSON.stringify(cart)
+            );
+
+            displayCart();
+
+        }
+
+
+        function checkout() {
+
+            if (cart.length === 0) {
+
+                alert("Your cart is empty!");
+
+                return;
+            }
+
+            alert(
+                "Thank you for shopping with Choco Bliss! 🍫"
+            );
+
+        }
+
+
+        displayCart();
+
+    </script>
+
+</body>
+
+</html>

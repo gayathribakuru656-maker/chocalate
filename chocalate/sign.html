@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Choco Bliss</title>
+
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <div class="logo">
+                🍫 Choco Bliss
+            </div>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="index.html">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="index.html#about">
+                        About
+                    </a>
+                </li>
+
+                <li>
+                    <a href="products.html">
+                        Products
+                    </a>
+                </li>
+
+                <li>
+                    <a href="gallery.html">
+                        Gallery
+                    </a>
+                </li>
+
+                <li>
+                    <a href="cart.html">
+                        🛒 Cart
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Login Section -->
+
+    <section class="auth-section">
+
+        <div class="auth-container">
+
+            <!-- Login -->
+
+            <div class="auth-box">
+
+                <div class="auth-icon">
+                    🍫
+                </div>
+
+                <h1>Welcome Back!</h1>
+
+                <p class="auth-subtitle">
+                    Sign in to continue your chocolate journey.
+                </p>
+
+
+                <form id="loginForm">
+
+                    <label for="loginEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Enter your email"
+                        required>
+
+
+                    <label for="loginPassword">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter your password"
+                        required>
+
+
+                    <button
+                        type="submit"
+                        class="auth-button">
+                        Sign In
+                    </button>
+
+                </form>
+
+
+                <p
+                    id="loginMessage"
+                    class="auth-message">
+                </p>
+
+
+                <p class="switch-auth">
+
+                    Don't have an account?
+
+                    <a href="#signup"
+                        onclick="showSignup()">
+                        Sign Up
+                    </a>
+
+                </p>
+
+            </div>
+
+
+            <!-- Sign Up -->
+
+            <div
+                class="auth-box signup-box"
+                id="signup">
+
+                <div class="auth-icon">
+                    ❤️
+                </div>
+
+                <h1>Create Account</h1>
+
+                <p class="auth-subtitle">
+                    Join Choco Bliss and discover delicious products.
+                </p>
+
+
+                <form id="signupForm">
+
+                    <label for="signupName">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="signupName"
+                        placeholder="Enter your name"
+                        required>
+
+
+                    <label for="signupEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="signupEmail"
+                        placeholder="Enter your email"
+                        required>
+
+
+                    <label for="signupPassword">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="signupPassword"
+                        placeholder="Create a password"
+                        minlength="6"
+                        required>
+
+
+                    <label for="confirmPassword">
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm your password"
+                        required>
+
+
+                    <button
+                        type="submit"
+                        class="auth-button">
+                        Create Account
+                    </button>
+
+                </form>
+
+
+                <p
+                    id="signupMessage"
+                    class="auth-message">
+                </p>
+
+
+                <p class="switch-auth">
+
+                    Already have an account?
+
+                    <a href="#login"
+                        onclick="showLogin()">
+                        Sign In
+                    </a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <h3>🍫 Choco Bliss</h3>
+
+        <p>
+            Made with ❤️ for chocolate lovers.
+        </p>
+
+        <p class="copyright">
+            © 2026 Choco Bliss. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        // =========================
+        // SIGN UP
+        // =========================
+
+        document
+            .getElementById("signupForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+
+                const name =
+                    document.getElementById("signupName")
+                    .value.trim();
+
+                const email =
+                    document.getElementById("signupEmail")
+                    .value.trim()
+                    .toLowerCase();
+
+                const password =
+                    document.getElementById("signupPassword")
+                    .value;
+
+                const confirmPassword =
+                    document.getElementById("confirmPassword")
+                    .value;
+
+                const message =
+                    document.getElementById("signupMessage");
+
+
+                // Check passwords
+
+                if (password !== confirmPassword) {
+
+                    message.textContent =
+                        "Passwords do not match.";
+
+                    message.className =
+                        "auth-message error";
+
+                    return;
+                }
+
+
+                // Get existing users
+
+                let users =
+                    JSON.parse(
+                        localStorage.getItem("chocoUsers")
+                    ) || [];
+
+
+                // Check existing email
+
+                const existingUser =
+                    users.find(
+                        user => user.email === email
+                    );
+
+
+                if (existingUser) {
+
+                    message.textContent =
+                        "An account with this email already exists.";
+
+                    message.className =
+                        "auth-message error";
+
+                    return;
+                }
+
+
+                // Create user
+
+                const newUser = {
+
+                    name: name,
+
+                    email: email,
+
+                    password: password
+
+                };
+
+
+                users.push(newUser);
+
+
+                localStorage.setItem(
+                    "chocoUsers",
+                    JSON.stringify(users)
+                );
+
+
+                message.textContent =
+                    "Account created successfully! You can now sign in.";
+
+                message.className =
+                    "auth-message success";
+
+
+                document
+                    .getElementById("signupForm")
+                    .reset();
+
+            });
+
+
+
+        // =========================
+        // LOGIN
+        // =========================
+
+        document
+            .getElementById("loginForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+
+                const email =
+                    document
+                        .getElementById("loginEmail")
+                        .value
+                        .trim()
+                        .toLowerCase();
+
+
+                const password =
+                    document
+                        .getElementById("loginPassword")
+                        .value;
+
+
+                const message =
+                    document.getElementById("loginMessage");
+
+
+                const users =
+                    JSON.parse(
+                        localStorage.getItem("chocoUsers")
+                    ) || [];
+
+
+                const user =
+                    users.find(
+                        user =>
+                            user.email === email &&
+                            user.password === password
+                    );
+
+
+                if (!user) {
+
+                    message.textContent =
+                        "Invalid email or password.";
+
+                    message.className =
+                        "auth-message error";
+
+                    return;
+                }
+
+
+                // Save logged-in user
+
+                localStorage.setItem(
+                    "chocoLoggedInUser",
+                    JSON.stringify(user)
+                );
+
+
+                message.textContent =
+                    "Login successful! Welcome " +
+                    user.name + " 🍫";
+
+                message.className =
+                    "auth-message success";
+
+
+                setTimeout(function() {
+
+                    window.location.href =
+                        "products.html";
+
+                }, 1000);
+
+            });
+
+
+
+        // =========================
+        // SHOW SIGNUP
+        // =========================
+
+        function showSignup() {
+
+            document
+                .querySelector(".signup-box")
+                .style.display = "block";
+
+            document
+                .querySelector(".auth-box:first-child")
+                .style.display = "none";
+
+        }
+
+
+        // =========================
+        // SHOW LOGIN
+        // =========================
+
+        function showLogin() {
+
+            document
+                .querySelector(".signup-box")
+                .style.display = "none";
+
+            document
+                .querySelector(".auth-box:first-child")
+                .style.display = "block";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Products - Choco Bliss</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                🍫 Choco Bliss
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="sign.html">sign</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- Product Hero -->
+    <section class="product-hero">
+
+        <div>
+            <h1>Our Chocolates</h1>
+
+            <p>
+                Discover delicious chocolates made with
+                premium ingredients and lots of love.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- Products -->
+    <section class="product-page">
+
+        <h2>Our Chocolate Collection</h2>
+
+        <p class="product-intro">
+            Choose your favorite chocolate from our delicious collection.
+        </p>
+
+
+        <div class="product-grid">
+
+            <!-- Product 1 -->
+            <div class="product-box">
+
+              <div class="product-photo">
+                    🍫
+                
+                </div>
+
+                <span class="product-tag">
+                    Best Seller
+                </span>
+
+                <h3>Classic Milk Chocolate</h3>
+
+                <p>
+                    Smooth, creamy and delicious milk chocolate
+                    made from premium cocoa.
+                </p>
+
+                <div class="rating">
+                    ⭐⭐⭐⭐⭐
+                </div>
+
+                <div class="product-bottom">
+                    <span class="price">₹199</span>
+                    <button onclick="addToCart('Classic Milk Chocolate', 199)">
+    Add to Cart
+</button>
+                </div>
+
+            </div>
+
+
+            <!-- Product 2 -->
+            <div class="product-box">
+
+                <div class="product-photo">
+                    🍫
+                </div>
+
+                <span class="product-tag">
+                    Popular
+                </span>
+
+                <h3>Premium Dark Chocolate</h3>
+
+                <p>
+                    Rich and smooth dark chocolate with
+                    an intense cocoa flavor.
+                </p>
+
+                <div class="rating">
+                    ⭐⭐⭐⭐⭐
+                </div>
+
+                <div class="product-bottom">
+                    <span class="price">₹249</span>
+                    <button onclick="addToCart('premium Dark Chocolate', 249)">
+    Add to Cart
+</button>
+                </div>
+
+            </div>
+
+
+            <!-- Product 3 -->
+            <div class="product-box">
+
+                <div class="product-photo">
+                    🍫
+                </div>
+
+                <span class="product-tag">
+                    New
+                </span>
+
+                <h3>Hazelnut Delight</h3>
+
+                <p>
+                    Creamy chocolate combined with crunchy
+                    roasted hazelnuts.
+                </p>
+
+                <div class="rating">
+                    ⭐⭐⭐⭐⭐
+                </div>
+
+                <div class="product-bottom">
+                    <span class="price">₹299</span>
+                    <button onclick="addToCart('Hazelnut Delight', 299)">
+    Add to Cart
+</button>
+                </div>
+
+            </div>
+
+
+            <!-- Product 4 -->
+            <div class="product-box">
+
+                <div class="product-photo">
+                    🍫
+                </div>
+
+                <h3>Caramel Chocolate</h3>
+
+                <p>
+                    Soft caramel blended with smooth
+                    milk chocolate.
+                </p>
+
+                <div class="rating">
+                    ⭐⭐⭐⭐☆
+                </div>
+
+                <div class="product-bottom">
+                    <span class="price">₹279</span>
+                    <button onclick="addToCart('Caramel Chocolate', 279)">
+    Add to Cart
+</button>
+                </div>
+
+            </div>
+
+
+            <!-- Product 5 -->
+            <div class="product-box">
+
+                <div class="product-photo">
+                    🍫
+                </div>
+
+                <h3>Almond Chocolate</h3>
+
+                <p>
+                    Delicious chocolate filled with
+                    crunchy roasted almonds.
+                </p>
+
+                <div class="rating">
+                    ⭐⭐⭐⭐⭐
+                </div>
+
+                <div class="product-bottom">
+                    <span class="price">₹289</span>
+                    <button onclick="addToCart('Almond Chocolate', 289)">
+    Add to Cart
+</button>
+                </div>
+
+            </div>
+
+
+            <!-- Product 6 -->
+            <div class="product-box">
+
+                <div class="product-photo">
+                    🍫
+                </div>
+
+                <span class="product-tag">
+                    Special
+                </span>
+
+                <h3>Chocolate Gift Box</h3>
+
+                <p>
+                    A beautiful collection of our finest
+                    chocolates, perfect for gifting.
+                </p>
+
+                <div class="rating">
+                    ⭐⭐⭐⭐⭐
+                </div>
+
+                <div class="product-bottom">
+                    <span class="price">₹499</span>
+                    <button onclick="addToCart('chocolate Gift Box', 499)">
+    Add to Cart
+</button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Offer Section -->
+    <section class="product-offer">
+
+        <div>
+            <h2>🍫 Special Chocolate Offer</h2>
+
+            <p>
+                Get 10% off on orders above ₹999.
+            </p>
+
+            <button>Shop Now</button>
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <h3>🍫 Choco Bliss</h3>
+
+        <p>
+            Made with ❤️ for chocolate lovers.
+        </p>
+
+        <p class="copyright">
+            © 2026 Choco Bliss. All Rights Reserved.
+        </p>
+
+    </footer>
+<script>
+
+function addToCart(name, price) {
+
+    let cart =
+        JSON.parse(localStorage.getItem("chocoCart")) || [];
+
+    const existingProduct = cart.find(
+        product => product.name === name
+    );
+
+    if (existingProduct) {
+
+        existingProduct.quantity++;
+
+    } else {
+
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+
+    }
+
+    localStorage.setItem(
+        "chocoCart",
+        JSON.stringify(cart)
+    );
+
+    alert(name + " added to your cart! 🍫");
+
+}
+
+</script>
+</body>
+
+</html>
